@@ -24,6 +24,13 @@ app.use('/api/v1/inventory',require('./routes/inventoryRoutes.js'))
 app.use('/api/v1/analytics',require('./routes/analyticsRoutes.js'))
 app.use("/api/v1/admin", require("./routes/adminRoutes.js"));
 
+app.use((err, req, res, next) => {
+  console.error("🔥 GLOBAL ERROR:", err);
+  res.status(500).json({
+    success: false,
+    message: err.message || "Internal Server Error",
+  });
+});
 
 const PORT = process.env.PORT || 8080;
 
